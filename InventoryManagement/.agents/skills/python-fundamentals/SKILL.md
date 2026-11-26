@@ -1,0 +1,95 @@
+---
+name: python-fundamentals
+description: >-
+  Day 1 Core Topic Skill: Python 3.12+ type system, mutable vs immutable types, LEGB scoping,
+  comprehensions, walrus operator, structural pattern matching, and structured exception handling.
+---
+
+# Day 1: Python 3.12+ Fundamentals & Type System
+
+## 1. Core Concepts & Enterprise Patterns
+
+### Variables, Dynamic Typing & Type Annotations (PEP 484)
+- **Strong & Dynamic**: Python is strongly typed (no automatic implicit coercion like `'5' + 2`) but dynamically typed (variables are references to objects).
+- **Type Annotations**:
+  - Always use type hints in enterprise codebases: `def calculate_stock(sku: str, quantity: int) -> float: ...`
+  - Validated at build/lint time with `mypy` or `pyright`.
+- **Mutable vs Immutable Types**:
+  - **Immutable**: `int`, `float`, `str`, `tuple`, `frozenset`, `bytes`. Once created, their value cannot change in memory; operations produce new objects.
+  - **Mutable**: `list`, `dict`, `set`, `bytearray`. Can be modified in place. Passing a mutable object to a function allows in-place mutation!
+- **Equality (`==`) vs Identity (`is`)**:
+  - `==`: Compares object values via `__eq__`.
+  - `is`: Compares memory addresses (identity via `id()`). Always use `is` when comparing against singleton `None`.
+
+### Comprehensions & Idiomatic Control Flow
+- Prefer comprehensions over manual `for` loops with `.append()`:
+  - List comprehension: `[item.sku for item in items if item.quantity > 0]`
+  - Dict comprehension: `{item.sku: item for item in items}`
+  - Generator expression: `(item.unit_price for item in items)` (lazy evaluation)
+- **The Walrus Operator (`:=`)**:
+  - Assigns values to variables as part of a larger expression.
+  - Useful for regex matches or while-reading streams.
+
+```python
+# Enterprise Walrus & Pattern Matching Example
+import re
+from typing import Optional
+
+def parse_item_code(code: str) -> Optional[dict[str, str]]:
+    if match := re.match(r"^(?P<prefix>[A-Z]{2})-(?P<num>\d{4})$", code):
+        return match.groupdict()
+    return None
+
+def categorize_stock(level: int) -> str:
+    match level:
+        case 0:
+            return "OUT_OF_STOCK"
+        case l if l < 10:
+            return "CRITICAL_LOW"
+        case l if 10 <= l <= 50:
+            return "ADEQUATE"
+        case _:
+            return "SURPLUS"
+```
+
+### Structured Error Handling
+- Never use bare `except:`. It catches `SystemExit`, `KeyboardInterrupt`, and makes debugging impossible.
+- Define custom application exceptions subclassing `Exception`.
+
+```python
+class InventoryBaseException(Exception):
+    """Base exception for all inventory domain errors."""
+    def __init__(self, message: str, code: str = "INVENTORY_ERROR") -> None:
+        super().__init__(message)
+        self.code = code
+
+class InsufficientStockException(InventoryBaseException):
+    def __init__(self, sku: str, requested: int, current: int) -> None:
+        super().__init__(
+            f"Insufficient stock for SKU '{sku}'. Requested {requested}, available {current}.",
+            code="INSUFFICIENT_STOCK",
+        )
+        self.sku = sku
+        self.requested = requested
+        self.current = current
+```
+
+---
+
+## 2. Common Pitfalls & Anti-Patterns
+
+- ❌ **Mutable Default Arguments**: `def add_item(item, items=[])`: The default list is created once when the function is defined, sharing state across all calls! Always use `def add_item(item, items: list | None = None)`.
+- ❌ **Bare `except:` Catch-All**: Catches system signals and masks genuine bugs like `NameError` or `TypoError`.
+- ❌ **Modifying Collections While Iterating**: `for item in items: if item.expired: items.remove(item)` causes skipped elements. Always iterate over a copy or use a comprehension.
+- ❌ **Overusing `is` for Value Equality**: `if a is 1000:` works for small cached integers (-5 to 256) but fails unpredictably for larger numbers. Always use `==`.
+
+---
+
+## 3. Interview Questions & Evaluation Criteria
+
+1. **Why is using a mutable object as a default function argument an anti-pattern in Python?**
+   - *Model Answer*: Default parameter values are evaluated once at function definition time (when the module is loaded), not at invocation time. If a mutable object like a list or dictionary is modified, subsequent calls to that function will retain the modified state across executions.
+2. **What is the difference between `is` and `==` in Python?**
+   - *Model Answer*: `==` checks value equality by calling the object's `__eq__` method, comparing if two objects hold equivalent contents. `is` checks reference/identity equality, comparing whether both operands point to the exact same memory address (`id(a) == id(b)`).
+3. **What is structural pattern matching in Python 3.10+ and how does it differ from traditional switch statements?**
+   - *Model Answer*: Structural pattern matching (`match`/`case`) not only checks values, but also inspects the structure and shape of objects (sequences, mappings, dataclass instances), unpacks variables within patterns, and allows guard clauses (`if`) for complex branch logic.
