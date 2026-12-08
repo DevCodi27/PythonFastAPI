@@ -118,4 +118,14 @@ class InsufficientStockException(InventoryBaseException):
 ---
 
 ## 5. Code Review Findings & Best Practices (Dynamically Updated)
-- *(To be populated dynamically as code reviews are completed by `python-reviewer`.)*
+
+### Day 1 Review (`InventoryManagement` — `models.py`, `parser.py`, `test_inventory.py`)
+- **Exhaustive `match`/`case` Branches**: Always include a `case _:` fallback (raising a domain exception or returning explicitly) inside functions using `match` — falling off the end silently returns `None` and triggers downstream `AttributeError` / `mypy` return errors.
+- **`bool` Is a Subclass of `int` in Pattern Matching**: `case {"delta": int(delta)} if delta > 0:` matches `delta=True` (`True == 1 > 0`). Always guard integer patterns with `not isinstance(delta, bool)` when rejecting non-integer inputs.
+- **Validate `math.isfinite()` on `float` Inputs**: `float("nan")` and `float("inf")` parse without raising `ValueError`, and `float("nan") < 0` evaluates to `False`. Always validate `math.isfinite(price)` before range checks.
+- **Align `requires-python` with PEP 695 Syntax**: `type Alias = ...` statements require Python 3.12+. Ensure `pyproject.toml` specifies `requires-python = ">=3.12"` when using PEP 695 aliases.
+- **Modern 3.11+ Stdlib & Domain Invariants**:
+  - Prefer `enum.StrEnum` over `class MyEnum(str, Enum)` and `datetime.UTC` (`datetime.now(UTC)`) over `timezone.utc`.
+  - Enforce domain invariants (non-empty strings, non-negative numbers) in dataclass `__post_init__`, not only in external parsers.
+  - Accept `collections.abc.Sequence` / `Iterable` instead of invariant `list[T]` for read-only collection parameters.
+- **No Uncovered Modules**: Every module (especially parsers and boundary error handlers) must have unit tests using `pytest` fixtures and `@pytest.mark.parametrize` before committing; indentation or dead-code defects hide wherever test coverage is 0%.
