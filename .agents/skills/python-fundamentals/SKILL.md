@@ -9,22 +9,36 @@ description: >-
 
 ## 1. Core Concepts & Enterprise Patterns
 
-### Variables, Dynamic Typing & Type Annotations (PEP 484)
+### Variables, Dynamic Typing & Type Annotations (PEP 484 / 604 / 695)
 - **Strong & Dynamic**: Python is strongly typed (no automatic implicit coercion like `'5' + 2`) but dynamically typed (variables are references to objects).
 - **Type Annotations**:
   - Always use type hints in enterprise codebases: `def calculate_stock(sku: str, quantity: int) -> float: ...`
+  - Prefer modern Python 3.10+ union syntax `X | Y` and `X | None` over `Union[X, Y]` / `Optional[X]`.
+  - Key `typing` constructs:
+    - `Literal["RESTOCK", "RESERVE", "AUDIT"]` to constrain valid constant choices.
+    - `Final[str]` to mark constants that type checkers forbid reassigning.
+    - `TypeVar("T")` (or Python 3.12 PEP 695 `def first[T](items: list[T]) -> T | None:` and `type SkuMap = dict[str, InventoryItem]`) for generic helpers and clean aliases.
   - Validated at build/lint time with `mypy` or `pyright`.
 - **Mutable vs Immutable Types**:
-  - **Immutable**: `int`, `float`, `str`, `tuple`, `frozenset`, `bytes`. Once created, their value cannot change in memory; operations produce new objects.
-  - **Mutable**: `list`, `dict`, `set`, `bytearray`. Can be modified in place. Passing a mutable object to a function allows in-place mutation!
+  - **Immutable**: `int`, `float`, `str`, `tuple`, `frozenset`, `bytes`. Once created, their value cannot change in memory; operations produce new objects. Safe as dict keys and set members (`RESTRICTED_SKUS: frozenset[str] = frozenset({"HAZ-001"})`).
+  - **Mutable**: `list`, `dict`, `set`, `bytearray`, standard `@dataclass`. Can be modified in place. Passing a mutable object to a function allows in-place mutation!
 - **Equality (`==`) vs Identity (`is`)**:
   - `==`: Compares object values via `__eq__`.
   - `is`: Compares memory addresses (identity via `id()`). Always use `is` when comparing against singleton `None`.
+
+### Scope Rules (LEGB)
+- Python resolves names in **LEGB** order:
+  1. **L (Local)**: Inside the current function/lambda.
+  2. **E (Enclosing)**: Inside outer enclosing functions (closures).
+  3. **G (Global)**: Module-level namespace.
+  4. **B (Built-in)**: Python built-ins (`len`, `sum`, `ValueError`).
+- Avoid mutating module globals (`global`) — pass dependencies explicitly. Never shadow built-ins with local variable names like `list`, `dict`, `id`, or `sum`.
 
 ### Comprehensions & Idiomatic Control Flow
 - Prefer comprehensions over manual `for` loops with `.append()`:
   - List comprehension: `[item.sku for item in items if item.quantity > 0]`
   - Dict comprehension: `{item.sku: item for item in items}`
+  - Set comprehension: `{item.category for item in items if item.quantity > 0}`
   - Generator expression: `(item.unit_price for item in items)` (lazy evaluation)
 - **The Walrus Operator (`:=`)**:
   - Assigns values to variables as part of a larger expression.
@@ -54,6 +68,8 @@ def categorize_stock(level: int) -> str:
 
 ### Structured Error Handling
 - Never use bare `except:`. It catches `SystemExit`, `KeyboardInterrupt`, and makes debugging impossible.
+- Use `try / except / else / finally` cleanly: `else` runs only when no exception occurs in `try`; `finally` always runs for cleanup.
+- Preserve original tracebacks with exception chaining: `raise InvalidRecordFormatException(...) from err`.
 - Define custom application exceptions subclassing `Exception`.
 
 ```python
@@ -93,3 +109,13 @@ class InsufficientStockException(InventoryBaseException):
    - *Model Answer*: `==` checks value equality by calling the object's `__eq__` method, comparing if two objects hold equivalent contents. `is` checks reference/identity equality, comparing whether both operands point to the exact same memory address (`id(a) == id(b)`).
 3. **What is structural pattern matching in Python 3.10+ and how does it differ from traditional switch statements?**
    - *Model Answer*: Structural pattern matching (`match`/`case`) not only checks values, but also inspects the structure and shape of objects (sequences, mappings, dataclass instances), unpacks variables within patterns, and allows guard clauses (`if`) for complex branch logic.
+
+---
+
+## 4. Trainee Doubts & Clarifications (Dynamically Updated)
+- *(To be populated dynamically as trainee doubts are resolved by `python-clarifier`.)*
+
+---
+
+## 5. Code Review Findings & Best Practices (Dynamically Updated)
+- *(To be populated dynamically as code reviews are completed by `python-reviewer`.)*
