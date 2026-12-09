@@ -59,35 +59,38 @@ def _parse_pipe_record(line: str) -> InventoryItem:
                 quantity_on_hand=qty,
             )
 
-    def process_dataset(records: list[RawRecord]) -> tuple[Catlog, list[str]]:                                    
-        """Parse heterogeneous inventory records into a SKU-indexed catalog and error log."""                      
-        catalog: Catlog = {}                                                                                      
-        errors: list[str] = []                                                                                     
-                                                                                                                   
-        for record in records:                                                                                     
-            try:                                                                                                   
-                match record:                                                                                      
-                    case str(line) if line.strip():                                                                
-                        item = _parse_pipe_record(line)                                                            
-                        catalog[item.sku] = item                                                                   
-                                                                                                                   
-                    case {"op": "RESTOCK", "sku": str(sku), "delta": int(delta)} if delta > 0:                     
-                        if (item := catalog.get(sku)) is None:                                                     
-                            raise UnknownSkuException(sku)                                                         
-                        item.update_stock(delta)                                                                   
-                                                                                                                   
-                    case {"op": "SELL", "sku": str(sku), "delta": int(delta)} if delta > 0:                        
-                        if (item := catalog.get(sku)) is None:                                                     
-                            raise UnknownSkuException(sku)                                                         
-                        item.update_stock(-delta)                                                                  
-                                                                                                                   
-                    case _:                                                                                        
-                        raise InventoryRecordFormatException(record, "unsupported record shape or invalid values")   
-                                                                                                                   
-            except (InventoryBaseException, ValueError) as err:                                                    
-                errors.append(str(err))                                                                            
-                                                                                                                   
-        return catalog, errors                                                                                     
+def process_dataset(records: list[RawRecord]) -> tuple[Catlog, list[str]]:                                    
+    """Parse heterogeneous inventory records into a SKU-indexed catalog and error log."""                      
+    catalog: Catlog = {}                                                                                      
+    errors: list[str] = []                                                                                     
+                                                                                                                
+    for record in records:                                                                                     
+        try:                                                                                                   
+            match record:                                                                                      
+                case str(line) if line.strip():                                                                
+                    item = _parse_pipe_record(line)                                                            
+                    catalog[item.sku] = item                                                                   
+                                                                                                                
+                case {"op": ("RESTOCK" | "SELL") as op, "sku": str(sku), "delta": int(delta)} if (
+                    not isinstance(delta, bool) and delta > 0
+                    ):
+                    normalized_sku = sku.strip().upper()                 
+                    if (item := catalog.get(sku)) is None:                                                     
+                        raise UnknownSkuException(sku)                                                         
+                    item.update_stock(delta)                                                                   
+                                                                                                                
+                case {"op": "SELL", "sku": str(sku), "delta": int(delta)} if delta > 0:                        
+                    if (item := catalog.get(sku)) is None:                                                     
+                        raise UnknownSkuException(sku)                                                         
+                    item.update_stock(-delta)                                                                  
+                                                                                                                
+                case _:                                                                                        
+                    raise InventoryRecordFormatException(record, "unsupported record shape or invalid values")   
+                                                                                                                
+        except (InventoryBaseException, ValueError) as err:                                                    
+            errors.append(str(err))                                                                            
+                                                                                                                
+    return catalog, errors                                                                                     
                                                                                                                    
                                                                                                                    
     if __name__ == "__main__":                                                                                     
