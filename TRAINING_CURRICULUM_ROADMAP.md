@@ -31,7 +31,22 @@ flowchart LR
 
 ---
 
-## 📅 Curriculum & Progress Tracker
+## 📅 Active Syllabus (Previous 2-Week Curriculum On Hold)
+
+> **Current 2-Week Enterprise Curriculum Status**: **ON HOLD** (preserved below for later resumption).
+
+### Active Track — Day 1: Python Fundamentals
+- [ ] **1. Variables and Data Types**
+- [ ] **2. Conditions and Loops**
+- [ ] **3. List, Dictionary, and Set**
+- [ ] **4. Functions and Arguments**
+- [ ] **5. Basic OOPs**
+- [ ] **6. Exception Handling**
+- **Skill**: `.agents/skills/python-fundamentals/SKILL.md`
+
+---
+
+## 📅 [ON HOLD] Original Curriculum & Progress Tracker
 
 ### Week 1: Python Core Foundations, OOP & Testing (Capstone: Inventory & Order System)
 

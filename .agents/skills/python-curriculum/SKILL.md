@@ -5,7 +5,24 @@ description: >-
   interview questions, LeetCode challenges, gate criteria, and Capstone requirements.
 ---
 
-# 2-Week Python and FastAPI Web API Training Curriculum
+# Active Training Curriculum (Updated)
+
+> **Status Note**: The original **2-Week Python and FastAPI Web API Training Curriculum** below is **ON HOLD** per trainee request. It is preserved verbatim so it can be resumed at any time.
+
+## Active Syllabus: Day 1 — Python Fundamentals
+- **Status**: ACTIVE
+- **Skill**: `.agents/skills/python-fundamentals/SKILL.md`
+- **Modules**:
+  1. **Variables and Data Types** (dynamic typing, primitives `int`/`float`/`str`/`bool`/`None`, type casting, mutability basics, `type()` vs `isinstance()`, type hints)
+  2. **Conditions and Loops** (`if`/`elif`/`else`, truthiness, `match`/`case`, `for`, `while`, `range()`, `enumerate()`, `zip()`, `break`/`continue`/`else`)
+  3. **List, Dictionary, and Set** (`list` indexing/slicing/methods/comprehensions, `dict` key-value lookups/methods/comprehensions, `set` uniqueness/set math, choosing the right collection)
+  4. **Functions and Arguments** (`def`, positional vs keyword args, default arguments & mutable default pitfall, `*args` & `**kwargs`, return values, LEGB scope)
+  5. **Basic OOPs** (`class`, `__init__`, `self`, instance vs class attributes, methods, basic encapsulation & inheritance)
+  6. **Exception Handling** (`try`/`except`/`else`/`finally`, catching specific exceptions, `raise`, custom exceptions)
+
+---
+
+# [ON HOLD] 2-Week Python and FastAPI Web API Training Curriculum
 
 ## Program Overview
 - **Domain**: Inventory & Order Management System (Enterprise CLI to FastAPI REST Service)
