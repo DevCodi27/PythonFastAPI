@@ -7,7 +7,7 @@ name = "inventory-management"
 version = "0.1.0"
 description = "Enterprise Inventory & Order Management System in Modern Python"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "pydantic>=2.6.0",
     "fastapi>=0.110.0",
