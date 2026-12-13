@@ -220,3 +220,5 @@ class InsufficientStockException(InventoryBaseException):
   - Enforce domain invariants (non-empty strings, non-negative numbers) in dataclass `__post_init__`, not only in external parsers.
   - Accept `collections.abc.Sequence` / `Iterable` instead of invariant `list[T]` for read-only collection parameters.
 - **No Uncovered Modules**: Every module (especially parsers and boundary error handlers) must have unit tests using `pytest` fixtures and `@pytest.mark.parametrize` before committing; indentation or dead-code defects hide wherever test coverage is 0%.
+- **Shadowed `match` Branches & Unused Normalized Locals**: Avoid merging distinct operations like `("RESTOCK" | "SELL")` in a single pattern unless the branch body switches on `op`, and verify normalized variables (e.g., `normalized_sku`) are actually used in subsequent lookups.
+- **Mis-Indented `__main__` Blocks After `return`**: Keep `if __name__ == "__main__":` at module top level; indenting it inside a function after `return` turns the script entrypoint into silent dead code.

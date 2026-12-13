@@ -1,93 +1,95 @@
 ---
 name: python-curriculum
 description: >-
-  Complete 2-Week Python and FastAPI Web API training syllabus roadmap with daily modules, learning outcomes,
-  interview questions, LeetCode challenges, gate criteria, and Capstone requirements.
+  Unified Single-Project Python, FastAPI & GenAI Engineering Training Curriculum with daily modules,
+  learning outcomes, interview prep, coding challenges, and gate criteria.
 ---
 
-# Active Training Curriculum (Updated)
+# Active Training Curriculum: Unified Flagship Project
 
-> **Status Note**: The original **2-Week Python and FastAPI Web API Training Curriculum** below is **ON HOLD** per trainee request. It is preserved verbatim so it can be resumed at any time.
+- **Flagship Project**: **Enterprise AI Inventory & Knowledge Copilot** (`InventoryManagement`)
+  - Evolves step-by-step from Python fundamentals CLI -> OOP & async streaming engine -> Pytest-tested Clean Architecture FastAPI backend -> SQLAlchemy 2.0 + JWT API -> OpenAI LLM + RAG + Agentic AI + LLM-as-a-Judge Evaluation Platform.
+- **Built-in Interview Prep**: Every module includes real interview questions, edge-case drills, and DSA/coding patterns.
 
-## Active Syllabus: Day 1 — Python Fundamentals
-- **Status**: ACTIVE
+---
+
+## Track 1: Python Core, OOP & Advanced Foundations
+
+### Module 1: Python Fundamentals (Active Starting Point)
 - **Skill**: `.agents/skills/python-fundamentals/SKILL.md`
-- **Modules**:
-  1. **Variables and Data Types** (dynamic typing, primitives `int`/`float`/`str`/`bool`/`None`, type casting, mutability basics, `type()` vs `isinstance()`, type hints)
-  2. **Conditions and Loops** (`if`/`elif`/`else`, truthiness, `match`/`case`, `for`, `while`, `range()`, `enumerate()`, `zip()`, `break`/`continue`/`else`)
-  3. **List, Dictionary, and Set** (`list` indexing/slicing/methods/comprehensions, `dict` key-value lookups/methods/comprehensions, `set` uniqueness/set math, choosing the right collection)
-  4. **Functions and Arguments** (`def`, positional vs keyword args, default arguments & mutable default pitfall, `*args` & `**kwargs`, return values, LEGB scope)
-  5. **Basic OOPs** (`class`, `__init__`, `self`, instance vs class attributes, methods, basic encapsulation & inheritance)
-  6. **Exception Handling** (`try`/`except`/`else`/`finally`, catching specific exceptions, `raise`, custom exceptions)
+- **Topics**:
+  1. **Variables & Data Types**: Dynamic vs strong typing, primitives (`int`, `float`, `Decimal`, `str`, `bool`, `None`), type casting, mutability, `type()` vs `isinstance()`, `==` vs `is`, PEP 484/604/695 type hints.
+  2. **Conditions & Loops**: `if`/`elif`/`else`, truthiness, `match`/`case`, `for`/`while`, `range`, `enumerate`, `zip`, `break`/`continue`/`else`, walrus operator `:=`.
+  3. **List, Dictionary & Set**: Comprehensions, hashing, O(1) lookup, slicing, choosing the right structure.
+  4. **Functions & Arguments**: Positional/keyword, mutable default argument pitfall, `*args`/`**kwargs`, `/` & `*`, LEGB scope.
+  5. **Basic OOPs**: `class`, `__init__`, `self`, instance vs class attributes, `@property`, basic inheritance.
+  6. **Exception Handling**: `try`/`except`/`else`/`finally`, exception chaining (`from err`), custom domain exception hierarchy.
+- **Project Build**: Typed inventory record & document ingestion parser with custom exceptions.
+- **Interview Prep & DSA**: Mutable vs immutable, `is` vs `==`, mutable defaults, *Two Sum* (dict lookup).
+
+### Module 2: Modern OOP, Dunder Protocols & Context Managers
+- **Skill**: `.agents/skills/python-oop-dunder/SKILL.md`
+- **Topics**: `@dataclass`, `__repr__`, `__str__`, `__eq__`, `__hash__`, `__slots__`, `Protocol` & ABCs (swappable LLM/VectorStore interfaces), Context Managers (`__enter__`/`__exit__`, `@contextmanager`).
+- **Project Build**: Domain models (`InventoryItem`, `DocumentChunk`, `EvalResult`), atomic transaction context manager, and `LLMProvider` `Protocol`.
+- **Interview Prep & DSA**: Dunder methods, `__slots__`, `Protocol` vs ABC, *Valid Palindrome*.
+
+### Module 3: Advanced Python, Asyncio & CPython Internals
+- **Skill**: `.agents/skills/python-cpython-internals/SKILL.md`
+- **Topics**: Iterators & Generators (`yield`, `yield from`, streaming chunks/tokens), Closures & Decorators (`functools.wraps`, retry/backoff & latency decorators), `asyncio` (`async`/`await`, `asyncio.gather`, async generators), CPython GIL vs I/O-bound LLM calls, memory/GC basics.
+- **Project Build**: Streaming document chunker generator, async retry/telemetry decorator for API calls.
+- **Interview Prep & DSA**: Generator memory benefits, GIL impact on FastAPI/OpenAI calls, closures & late binding, *Contains Duplicate*.
+
+### Module 4: Unit Testing & Code Quality with Pytest
+- **Topics**: AAA pattern, Pytest fixtures & scopes, `@pytest.mark.parametrize`, `pytest.raises`, `unittest.mock` (`AsyncMock`, `patch`) for mocking OpenAI/DB calls, `ruff`, `mypy`.
+- **Project Build**: Automated test suite with >= 85% coverage + mocked LLM/repository boundaries.
+- **Interview Prep & DSA**: Fixtures vs `setUp`, mocking async calls, *Best Time to Buy and Sell Stock* & *Valid Anagram*.
 
 ---
 
-# [ON HOLD] 2-Week Python and FastAPI Web API Training Curriculum
+## Track 2: Enterprise FastAPI Backend & Persistence
 
-## Program Overview
-- **Domain**: Inventory & Order Management System (Enterprise CLI to FastAPI REST Service)
-- **Pacing**: 4–5 hours per training day (5 days Week 1, 5 days Week 2)
-- **Checkpoints**: Gate 1 (Day 5) & Gate 2 (Day 10) — 70% knowledge check + working code + test suite
+### Module 5: FastAPI, Pydantic v2 & Streaming APIs
+- **Skill**: `.agents/skills/python-fastapi-enterprise/SKILL.md`
+- **Topics**: ASGI vs WSGI, Starlette + FastAPI routes, path/query params, Pydantic v2 (`BaseModel`, `Field`, validators, serialization), OpenAPI docs, `StreamingResponse` (SSE) for token streaming.
+- **Project Build**: REST + SSE API endpoints for inventory CRUD, document upload, and chat streaming.
+- **Interview Prep**: ASGI vs WSGI, Pydantic v1 vs v2, how FastAPI validates requests.
 
----
+### Module 6: Dependency Injection, Middleware & Clean Architecture
+- **Skill**: `.agents/skills/python-fastapi-enterprise/SKILL.md`
+- **Topics**: `Depends()`, sub-dependencies, `yield` dependencies for DB/HTTP client lifecycle, CORS/correlation-ID/timing middleware, `@app.exception_handler`, Routers -> Services -> Repositories -> AI Providers.
+- **Project Build**: Layered clean architecture refactor with centralized error responses and structured logging.
+- **Interview Prep**: `Depends()` lifecycle, middleware vs dependencies, repository pattern benefits.
 
-## Week 1: Python Core Foundations, OOP & Testing
-
-### Day 1: Python 3.12+ Fundamentals & Type System
-- **Core Topics**: Dynamic vs static typing; PEP 484 type hints & `typing` module (`Union`, `Optional`, `TypeVar`, `Literal`); Mutable vs Immutable types (lists vs tuples, dicts vs frozensets); Scope rules (LEGB); Comprehensions (list, dict, set); Walrus operator (`:=`); Structural pattern matching (`match`/`case`).
-- **Hands-on Task**: CLI script that parses raw inventory datasets using pattern matching and typed records, throwing custom domain exceptions.
-- **LeetCode**: *Two Sum* (Easy).
-- **Interview Prep**: Mutable vs Immutable types; `is` vs `==`; How Python handles default function parameters.
-
-### Day 2: Object-Oriented Python & Dunder Protocols
-- **Core Topics**: Classes, attributes, methods; Encapsulation & `@property` (getters, setters, deleters); Class methods (`@classmethod`) vs Static methods (`@staticmethod`); Dunder/Magic methods: representation (`__repr__`, `__str__`), equality & hashing (`__eq__`, `__hash__`), comparison operators; `dataclasses` vs `NamedTuple` vs Pydantic; Context Managers protocol (`__enter__`, `__exit__`, `contextlib.contextmanager`).
-- **Hands-on Task**: Domain models for Inventory Items, Warehouses, and StockTransactions with custom dunder methods and an atomic transaction context manager.
-- **LeetCode**: *Valid Palindrome* (Easy).
-- **Interview Prep**: What are Dunder methods?; Purpose of `__slots__`; Context Manager lifecycle and exception handling.
-
-### Day 3: Advanced Python: Iterators, Generators & Decorators
-- **Core Topics**: Iterables vs Iterators protocol (`__iter__`, `__next__`, `StopIteration`); Generator functions (`yield`, `yield from`) & generator expressions; Closures; Function decorators & Decorators with arguments; Class-based decorators; Preserving function signatures with `functools.wraps`; Standard library powerhouses (`itertools`, `collections`).
-- **Hands-on Task**: Build a streaming CSV parser generator that streams 100,000+ stock audit records with minimal RAM, wrapped in a telemetry timing decorator.
-- **LeetCode**: *Contains Duplicate* (Easy).
-- **Interview Prep**: Memory advantage of generators over lists; How closures capture variables; Why is `@functools.wraps` essential?
-
-### Day 4: Unit Testing & Tooling with Pytest
-- **Core Topics**: Unit testing philosophy, AAA pattern (Arrange-Act-Assert); Pytest framework features; Fixtures (`scope='function'`, `'module'`, `'session'`), autouse fixtures; Parameterized tests (`@pytest.mark.parametrize`); Exception testing (`pytest.raises`); Mocking with `unittest.mock` (`patch`, `MagicMock`); Modern tooling: Ruff, Black, Mypy.
-- **Hands-on Task**: Comprehensive Pytest test suite for inventory stock calculations with >= 85% branch coverage, parameterized boundary checks, and mocked external suppliers.
-- **LeetCode**: *Best Time to Buy and Sell Stock* (Easy).
-- **Interview Prep**: Pytest fixtures vs `unittest.TestCase` `setUp`; When to use `patch.object` vs `patch`; How to test asynchronous coroutines.
-
-### Day 5: Python Checkpoint & Mini-Build (Gate 1)
-- **Goal**: Validate language mastery, OOP architecture, generator efficiency, and Pytest test suite.
-- **Tasks**: Structured Inventory Management CLI application with atomic file persistence, boundary condition tests, fix an injected inventory race condition with a regression test.
-- **LeetCode**: *Valid Anagram* (Easy).
-- **Gate 1 Evaluation**: 70% threshold on knowledge check + passing automated tests + code walkthrough without notes.
+### Module 7: Async SQLAlchemy 2.0, Alembic & JWT Security
+- **Skill**: `.agents/skills/python-fastapi-enterprise/SKILL.md`
+- **Topics**: SQLAlchemy 2.0 (`DeclarativeBase`, `select()`, `AsyncSession`), relationships & N+1 prevention (`selectinload`, `joinedload`), Alembic migrations, OAuth2 + JWT + password hashing + RBAC dependencies, Docker multi-stage build.
+- **Project Build**: Persistent DB for items, ingested docs, chat history, and eval runs; JWT-protected admin/user endpoints; Dockerfile.
+- **Interview Prep**: N+1 queries, `AsyncSession` concurrency, JWT stateless auth & RBAC.
 
 ---
 
-## Week 2: Enterprise Web API with FastAPI & Modern Python
+## Track 3: GenAI Engineering (OpenAI, LLMs, RAG, Agents & Evals)
 
-### Day 6: FastAPI & REST API Fundamentals
-- **Core Topics**: ASGI vs WSGI; Starlette and Pydantic foundations; Route operations (`@app.get`, `@app.post`, etc.); Path parameters, query parameters, headers; Pydantic v2 schemas (`BaseModel`, `Field`, model validators, serialization); Automatic interactive API documentation (Swagger UI, ReDoc).
-- **Hands-on Task**: Runnable FastAPI service providing CRUD operations for inventory items with Pydantic v2 validation.
-- **Interview Prep**: ASGI vs WSGI; Pydantic v1 vs v2 improvements; How does FastAPI validate incoming JSON automatically?
+### Module 8: LLMs, Models & OpenAI SDK Foundations
+- **Skill**: `.agents/skills/python-genai-engineering/SKILL.md`
+- **Topics**: Tokens, context windows, `temperature` vs `top_p`, model families & cost/latency tradeoffs (`gpt-4o`, `gpt-4o-mini`, reasoning models, embeddings), `AsyncOpenAI`, Structured Outputs (Pydantic `response_format`), token streaming.
+- **Project Build**: Async OpenAI client wrapper + structured intent/metadata extractor + streaming `/chat` endpoint.
+- **Interview Prep**: Temperature/top_p, structured outputs vs JSON mode, handling rate limits & retries.
 
-### Day 7: Dependency Injection & Middleware in FastAPI
-- **Core Topics**: FastAPI Dependency Injection system (`Depends()`); Sub-dependencies and dependency caching; Yield dependencies for resource teardown (DB sessions, HTTP clients); Middleware chain (CORS, timing, correlation IDs); Centralized exception handlers (`@app.exception_handler`).
-- **Hands-on Task**: Implement request correlation ID middleware, structured logging with Loguru, and database connection pooling dependencies.
-- **Interview Prep**: How does `Depends()` manage lifecycles?; Difference between middleware and dependencies; Handling unhandled 500 exceptions cleanly.
+### Module 9: RAG (Retrieval-Augmented Generation)
+- **Skill**: `.agents/skills/python-genai-engineering/SKILL.md`
+- **Topics**: Document loading & chunking strategies (size, overlap, metadata), OpenAI embeddings, vector similarity (cosine) + vector stores, hybrid search (BM25 + dense vectors for exact SKUs), reranking, grounded prompting & citations.
+- **Project Build**: `/documents/ingest` & `/copilot/rag` pipeline indexing warehouse SOPs & product manuals with source citations.
+- **Interview Prep**: RAG vs fine-tuning, chunking tradeoffs, why pure vector search misses SKUs/IDs, mitigating hallucinations.
 
-### Day 8: Clean Layered Architecture & Business Services
-- **Core Topics**: Clean Architecture in Python: Routers (presentation), Services (domain business logic), Repositories (data access), Entities (domain models); Decoupling Pydantic schemas from database models; Repository pattern with async contracts; Custom application exception hierarchy.
-- **Hands-on Task**: Refactor the inventory API into layered modules with complete mock repository test coverage.
-- **Interview Prep**: Benefits of separating Routers from Services; Why domain models should not depend on Web frameworks.
+### Module 10: Agentic AI & Tool Calling
+- **Skill**: `.agents/skills/python-genai-engineering/SKILL.md`
+- **Topics**: Workflows vs Agents, OpenAI Function/Tool Calling schemas, ReAct loop (`Reason -> Act -> Observe`), multi-step tool execution, agent state/memory, `max_iterations` caps, guardrails & RBAC on mutating tools.
+- **Project Build**: Copilot Agent that decides whether to search RAG docs, query live SQLAlchemy inventory/order tools, or trigger stock alerts safely.
+- **Interview Prep**: Tool calling lifecycle, preventing infinite loops, securing mutating agent tools.
 
-### Day 9: Database Persistence with SQLAlchemy 2.0 & Alembic
-- **Core Topics**: SQLAlchemy 2.0 style syntax (Declarative Base, `select()`, `insert()`, `update()`); Asynchronous sessions with `asyncpg` or `aiosqlite`; Relationship mappings (1-to-many, many-to-many); Loading strategies (`selectinload`, `joinedload`) to prevent N+1 queries; Database migrations with Alembic (`alembic revision --autogenerate`, `alembic upgrade head`).
-- **Hands-on Task**: Connect FastAPI to SQLite/PostgreSQL with async SQLAlchemy 2.0, write and apply Alembic migrations, and seed sample inventory categories.
-- **Interview Prep**: Core vs ORM in SQLAlchemy; How to detect and prevent N+1 queries in SQLAlchemy 2.0; AsyncSession concurrency considerations.
-
-### Day 10: Security, JWT Authentication & Gate 2 Checkpoint
-- **Core Topics**: OAuth2 with Password (and hashing), Bearer JWT tokens; Generating and verifying JWT tokens with `PyJWT` or `python-jose`; Password hashing with `passlib[bcrypt]`; Role-Based Access Control (RBAC) via dependencies; Multi-stage Docker containerization with non-root user.
-- **Hands-on Task**: Implement secure auth endpoints (`/auth/token`), protect inventory routes with role dependencies, write automated auth tests, and build Docker image.
-- **Gate 2 Evaluation**: Database-backed, layered, tested, and secured FastAPI application walkthrough.
+### Module 11: GenAI Evaluation & LLM-as-a-Judge
+- **Skill**: `.agents/skills/python-genai-engineering/SKILL.md`
+- **Topics**: Golden datasets, deterministic checks (schema validity, Recall@K, tool-call accuracy), RAG Triad (Context Relevance, Groundedness, Answer Relevance), LLM-as-a-Judge rubrics (`temperature=0`, CoT reasoning + Pydantic score), position/verbosity/self-enhancement biases, running evals in `pytest`.
+- **Project Build**: `/evals/run` service + `tests/evals/` suite scoring RAG & Agent responses via LLM-as-a-Judge and persisting eval metrics to DB.
+- **Interview Prep**: How to evaluate a RAG/Agent system, RAG Triad, LLM-as-a-Judge biases & mitigations.

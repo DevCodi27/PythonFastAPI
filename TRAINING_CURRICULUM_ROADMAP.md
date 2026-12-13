@@ -1,7 +1,10 @@
-# Python & FastAPI Enterprise Training Roadmap
+# Unified Python, FastAPI & GenAI Enterprise Training Roadmap
 
-Welcome to your personalized, production-grade Python Training Program!
-This curriculum is designed around a 5+ Year Senior Python Lead Trainer architecture with specialized subagents and dynamically evolving topic skills.
+Welcome to your unified, project-driven **Python + FastAPI + GenAI Engineering** program!
+Instead of isolated exercises, we build **one production-grade flagship project** from start to finish:
+
+> **Flagship Project**: **Enterprise AI Inventory & Knowledge Copilot** (`InventoryManagement`)
+> A complete system starting as a strongly typed Python CLI & parser, growing into a Clean-Architecture Async FastAPI + SQLAlchemy 2.0 + JWT backend, and culminating in an OpenAI-powered **RAG + Agentic AI + LLM-as-a-Judge Evaluation** platform — with interview prep woven into every module.
 
 ---
 
@@ -9,15 +12,15 @@ This curriculum is designed around a 5+ Year Senior Python Lead Trainer architec
 
 | Agent Name | Role | Responsibilities |
 | :--- | :--- | :--- |
-| **`python-trainer`** | **Lead Trainer & Coordinator** | Manages the syllabus, orchestrates child agents, enforces the 7-step learning cycle, and handles git workflow. |
-| **`python-teacher`** | **Teaching Specialist** | Delivers deep-dive lessons, live code demos, enterprise design patterns, and initializes topic skills. |
-| **`python-tester`** | **Evaluation & Gate Examiner** | Runs quizzes, syllabus interview checks, coding tasks, Pytest evaluation, and Gate 1/2 grading. |
-| **`python-reviewer`** | **Principal Code Reviewer** | Conducts PR-style code audits on your code, checking PEP 8/484, Clean Architecture, Pytest tests, and performance. |
-| **`python-clarifier`** | **CPython & Internals Clarifier** | Resolves doubts, breaks down CPython internals (GIL, bytecode, memory arenas, GC, asyncio event loop), and updates skills. |
+| **`python-trainer`** | **Lead Trainer & Coordinator** | Manages the roadmap, enforces the 7-step learning cycle, and handles Git topic branches. |
+| **`python-teacher`** | **Teaching Specialist** | Delivers deep-dive lessons, live code demos, enterprise patterns, and updates topic skills. |
+| **`python-tester`** | **Evaluation & Gate Examiner** | Runs quizzes, interview questions, coding challenges, and Pytest / Eval checks. |
+| **`python-reviewer`** | **Principal Code Reviewer** | Audits code for PEP 8/484, Clean Architecture, async safety, GenAI guardrails, and test coverage. |
+| **`python-clarifier`** | **Internals & Deep-Dive Clarifier** | Breaks down CPython internals (GIL, bytecode, memory, asyncio) and LLM/RAG/Agent mechanics. |
 
 ---
 
-## 🔄 The 7-Step Training Cycle (Per Topic)
+## 🔄 The 7-Step Training Cycle (Per Module)
 
 ```mermaid
 flowchart LR
@@ -31,88 +34,69 @@ flowchart LR
 
 ---
 
-## 📅 Active Syllabus (Previous 2-Week Curriculum On Hold)
+## 📅 Unified Project Syllabus & Progress Tracker
 
-> **Current 2-Week Enterprise Curriculum Status**: **ON HOLD** (preserved below for later resumption).
+### Track 1: Python Core, OOP & Advanced Foundations
+- [ ] **Module 1: Python Fundamentals** *(Active Starting Point)*
+  - *Topics*: Variables & data types, conditions & loops (`match`/`case`, `:=`), list/dict/set, functions & arguments (LEGB, `*args`/`**kwargs`), basic OOPs, exception handling.
+  - *Project Build*: Typed inventory & document record parser with custom domain exceptions.
+  - *Interview Prep*: Mutable vs immutable, `is` vs `==`, mutable defaults, *Two Sum*.
+  - *Skill*: `.agents/skills/python-fundamentals/SKILL.md`
+- [ ] **Module 2: Modern OOP, Dunder Protocols & Context Managers**
+  - *Topics*: `@dataclass`, `__repr__`/`__eq__`/`__hash__`, `__slots__`, `Protocol` & ABCs, Context Managers (`__enter__`/`__exit__`, `@contextmanager`).
+  - *Project Build*: Domain models, atomic transaction context manager, and swappable `LLMProvider` `Protocol`.
+  - *Interview Prep*: Dunder methods, `__slots__`, `Protocol` vs ABC, *Valid Palindrome*.
+  - *Skill*: `.agents/skills/python-oop-dunder/SKILL.md`
+- [ ] **Module 3: Advanced Python, Asyncio & CPython Internals**
+  - *Topics*: Iterators/generators (`yield`), closures & decorators (`functools.wraps`), `asyncio` & async generators, GIL vs I/O-bound LLM calls, memory/GC.
+  - *Project Build*: Streaming document chunk generator & async retry/telemetry decorators.
+  - *Interview Prep*: Generator RAM efficiency, GIL & asyncio, closures, *Contains Duplicate*.
+  - *Skill*: `.agents/skills/python-cpython-internals/SKILL.md`
+- [ ] **Module 4: Unit Testing & Tooling with Pytest**
+  - *Topics*: AAA pattern, fixtures & scopes, `@pytest.mark.parametrize`, `pytest.raises`, `unittest.mock` (`AsyncMock`, `patch`), `ruff` & `mypy`.
+  - *Project Build*: Automated unit test suite (>= 85% coverage) with mocked AI/DB boundaries.
+  - *Interview Prep*: Fixtures vs `setUp`, mocking async APIs, *Best Time to Buy and Sell Stock*, *Valid Anagram*.
 
-### Active Track — Day 1: Python Fundamentals
-- [ ] **1. Variables and Data Types**
-- [ ] **2. Conditions and Loops**
-- [ ] **3. List, Dictionary, and Set**
-- [ ] **4. Functions and Arguments**
-- [ ] **5. Basic OOPs**
-- [ ] **6. Exception Handling**
-- **Skill**: `.agents/skills/python-fundamentals/SKILL.md`
+### Track 2: Enterprise FastAPI Backend & Persistence
+- [ ] **Module 5: FastAPI, Pydantic v2 & Streaming APIs**
+  - *Topics*: ASGI vs WSGI, routes, path/query params, Pydantic v2 models & validators, OpenAPI, `StreamingResponse` (SSE).
+  - *Project Build*: Inventory & Copilot REST + SSE endpoints with Pydantic v2 schemas.
+  - *Interview Prep*: ASGI vs WSGI, Pydantic v1 vs v2, automatic validation lifecycle.
+  - *Skill*: `.agents/skills/python-fastapi-enterprise/SKILL.md`
+- [ ] **Module 6: Dependency Injection, Middleware & Clean Architecture**
+  - *Topics*: `Depends()`, yield dependencies, timing/correlation-ID/CORS middleware, `@app.exception_handler`, Router -> Service -> Repository -> Provider layers.
+  - *Project Build*: Clean layered architecture refactor with centralized error handling.
+  - *Interview Prep*: `Depends()` lifecycle, middleware vs dependencies, Repository pattern.
+- [ ] **Module 7: Async SQLAlchemy 2.0, Alembic & JWT Security**
+  - *Topics*: `DeclarativeBase`, `AsyncSession`, `select()`, eager loading (`selectinload`/`joinedload`), Alembic migrations, OAuth2/JWT + RBAC + Docker.
+  - *Project Build*: Async DB for inventory, documents, chat sessions, eval runs; JWT auth; multi-stage Dockerfile.
+  - *Interview Prep*: N+1 query prevention, `AsyncSession` concurrency, JWT & RBAC.
 
----
-
-## 📅 [ON HOLD] Original Curriculum & Progress Tracker
-
-### Week 1: Python Core Foundations, OOP & Testing (Capstone: Inventory & Order System)
-
-- [ ] **Day 1: Python 3.12+ Fundamentals & Type System**
-  - Topics: Dynamic vs static typing, PEP 484 type annotations, mutable vs immutable types, list/dict/set comprehensions, walrus operator, pattern matching.
-  - Deliverables: CLI Inventory script with strong typing and custom exceptions, LeetCode (*Two Sum*).
-  - Interview Prep: Mutable vs Immutable; `is` vs `==`; How Python handles default parameters.
-  - Skill: `.agents/skills/python-fundamentals/SKILL.md`
-
-- [ ] **Day 2: Object-Oriented Python & Dunder Protocols**
-  - Topics: Classes, encapsulation, `@property`, Dunder methods (`__repr__`, `__eq__`, `__hash__`), `dataclasses`, Context Managers (`__enter__`/`__exit__`).
-  - Deliverables: Domain model class library with dataclasses and context manager for inventory transactions, LeetCode (*Valid Palindrome*).
-  - Interview Prep: Dunder methods purpose, `@dataclass` vs standard class, Context Manager protocol.
-  - Skill: `.agents/skills/python-oop-dunder/SKILL.md`
-
-- [ ] **Day 3: Advanced Python: Iterators, Generators & Decorators**
-  - Topics: Iterables vs Iterators (`__iter__`, `__next__`), `yield` and generator expressions, function & class decorators, `functools.wraps`, `itertools`.
-  - Deliverables: Memory-efficient streaming CSV generator and custom performance tracking decorator, LeetCode (*Contains Duplicate*).
-  - Interview Prep: Generator memory efficiency; How closures work in Python; Preserving metadata with `functools.wraps`.
-
-- [ ] **Day 4: Unit Testing with Pytest & Tooling**
-  - Topics: Pytest framework, Arrange-Act-Assert (AAA), fixtures (`scope='function'/'module'`), parameterization (`@pytest.mark.parametrize`), mocking with `unittest.mock`.
-  - Deliverables: Solution with >= 5 passing Pytest unit tests covering edge cases and exception handling, LeetCode (*Best Time to Buy and Sell Stock*).
-  - Interview Prep: Pytest fixtures vs unittest TestCase; Parameterized testing benefits; Mocking external dependencies.
-
-- [ ] **Day 5: Python Checkpoint & Mini-Build (Gate 1)**
-  - Topics: End-to-end CLI Inventory Management application, automated Pytest suite, boundary tests, regression bug injection and fix.
-  - Deliverables: Working Inventory application with automated tests, passing >= 70% rubric.
-  - LeetCode: *Valid Anagram* (Easy).
-
----
-
-### Week 2: Enterprise Web API with FastAPI & Modern Python (Gate 2)
-
-- [ ] **Day 6: FastAPI & REST API Fundamentals**
-  - Topics: HTTP verbs, path and query parameters, Pydantic v2 schemas for request/response validation, automatic OpenAPI / Swagger docs.
-  - Deliverables: CRUD REST API for Inventory Items with Pydantic v2 models.
-  - Interview Prep: Pydantic v1 vs v2 differences; Path vs Query parameters; Starlette and Pydantic foundation.
-
-- [ ] **Day 7: Dependency Injection & Middleware in FastAPI**
-  - Topics: `Depends()` mechanism, sub-dependencies, yield dependencies for DB session cleanup, custom timing & CORS middleware, structured logging with Loguru.
-  - Deliverables: Custom error handling middleware and database session dependency.
-  - Interview Prep: How does FastAPI DI compare to Spring / .NET?; What is a yield dependency?; Middleware execution order.
-
-- [ ] **Day 8: Clean Layered Architecture**
-  - Topics: Routers, Services, Repositories, Domain models, Separation of concerns, custom exception handlers, unified error response schemas.
-  - Deliverables: Refactored layered architecture with isolated service unit tests using Pytest.
-  - Interview Prep: Why use the repository pattern in Python?; Service layer responsibilities; DTO vs ORM model.
-
-- [ ] **Day 9: Database Persistence with SQLAlchemy 2.0 & Alembic**
-  - Topics: Async SQLAlchemy 2.0, Declarative Base, AsyncSession, Alembic migrations, relationship loading (selectin, joined), avoiding N+1 queries.
-  - Deliverables: PostgreSQL/SQLite async database integration via SQLAlchemy 2.0 with migrations and seeded data.
-  - Interview Prep: SQLAlchemy 1.4 vs 2.0 syntax; Eager vs lazy loading; Alembic migration lifecycle.
-
-- [ ] **Day 10: Security, Authentication & Production Deployment (Gate 2)**
-  - Topics: OAuth2 password flow, JWT token issuance & verification, password hashing with passlib/bcrypt, role-based dependencies, Docker multi-stage build.
-  - Deliverables: Production-ready secured Inventory REST API with full test suite, Dockerfile, and Gate 2 walkthrough.
-  - Passing Score: >= 70% threshold on architecture + tests + code walkthrough.
+### Track 3: GenAI Engineering (OpenAI, LLMs, RAG, Agents & Evals)
+- [ ] **Module 8: LLMs, Models & OpenAI SDK Foundations**
+  - *Topics*: Tokens, context windows, `temperature`/`top_p`, model tradeoffs (`gpt-4o`, `gpt-4o-mini`, reasoning, embeddings), `AsyncOpenAI`, Structured Outputs (Pydantic), token streaming.
+  - *Project Build*: Async OpenAI service, structured query intent classifier, streaming `/copilot/chat` endpoint.
+  - *Interview Prep*: Temperature vs top-p, structured outputs, rate-limit retries.
+  - *Skill*: `.agents/skills/python-genai-engineering/SKILL.md`
+- [ ] **Module 9: RAG (Retrieval-Augmented Generation)**
+  - *Topics*: Chunking strategies, embeddings, cosine similarity, vector stores, hybrid search (BM25 + vector for exact SKUs), reranking, grounded prompting & citations.
+  - *Project Build*: Document ingestion & hybrid RAG Q&A pipeline with citations over warehouse SOPs & product specs.
+  - *Interview Prep*: RAG vs fine-tuning, chunking tradeoffs, hybrid search for SKUs, hallucination control.
+- [ ] **Module 10: Agentic AI & Tool Calling**
+  - *Topics*: Workflows vs Agents, OpenAI Tool Calling schemas, ReAct loop, multi-step orchestration, memory/state, `max_iterations` caps, RBAC & guardrails.
+  - *Project Build*: Autonomous Copilot Agent combining live SQLAlchemy inventory tools + RAG search safely.
+  - *Interview Prep*: Tool calling loop, preventing infinite loops, securing mutating tools.
+- [ ] **Module 11: GenAI Evaluation & LLM-as-a-Judge**
+  - *Topics*: Golden datasets, deterministic checks (schema, Recall@K, tool accuracy), RAG Triad (Context Relevance, Groundedness, Answer Relevance), LLM-as-a-Judge rubrics & biases, `pytest` eval suite.
+  - *Project Build*: Automated `/evals/run` pipeline + `pytest` LLM-as-a-Judge regression suite persisted in DB.
+  - *Interview Prep*: Evaluating RAG/Agents end-to-end, RAG Triad, Judge biases & mitigations.
 
 ---
 
-## 🛠️ How to Trigger Your Agents
+## 🛠️ How to Interact
 
-You can interact with me anytime! Here are example commands you can say:
-- **"Teach me Day 1"** ➡️ Activates the trainer & teacher agent.
-- **"Test my knowledge on Day 1"** ➡️ Activates the tester agent for interview questions & coding challenges.
-- **"Review my code"** ➡️ Activates the reviewer agent to audit your files against enterprise standards.
-- **"I have a doubt on [concept]"** ➡️ Activates the clarifier agent for runtime / CPython deep dives.
-- **"Commit topic"** ➡️ Activates the trainer to verify tests and commit your code cleanly.
+- **"Start Module 1"** or **"Teach me [topic]"** ➡️ Launches lesson via `python-teacher`
+- **"Test me on [module]"** ➡️ Interview questions + coding challenge via `python-tester`
+- **"Review my code"** ➡️ Enterprise code audit via `python-reviewer`
+- **"I have a doubt on [concept]"** ➡️ Deep dive into Python/CPython/GenAI internals via `python-clarifier`
+- **"Commit topic"** ➡️ Verifies tests and commits to a topic branch via `python-trainer`
