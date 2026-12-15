@@ -37,12 +37,12 @@ flowchart LR
 ## 📅 Unified Project Syllabus & Progress Tracker
 
 ### Track 1: Python Core, OOP & Advanced Foundations
-- [ ] **Module 1: Python Fundamentals** *(Active Starting Point)*
+- [x] **Module 1: Python Fundamentals** *(Completed — `topic/week1-day1-python-fundamentals`)*
   - *Topics*: Variables & data types, conditions & loops (`match`/`case`, `:=`), list/dict/set, functions & arguments (LEGB, `*args`/`**kwargs`), basic OOPs, exception handling.
   - *Project Build*: Typed inventory & document record parser with custom domain exceptions.
   - *Interview Prep*: Mutable vs immutable, `is` vs `==`, mutable defaults, *Two Sum*.
   - *Skill*: `.agents/skills/python-fundamentals/SKILL.md`
-- [ ] **Module 2: Modern OOP, Dunder Protocols & Context Managers**
+- [ ] **Module 2: Modern OOP, Dunder Protocols & Context Managers** *(Active — `topic/week1-day2-oop-dunder`)*
   - *Topics*: `@dataclass`, `__repr__`/`__eq__`/`__hash__`, `__slots__`, `Protocol` & ABCs, Context Managers (`__enter__`/`__exit__`, `@contextmanager`).
   - *Project Build*: Domain models, atomic transaction context manager, and swappable `LLMProvider` `Protocol`.
   - *Interview Prep*: Dunder methods, `__slots__`, `Protocol` vs ABC, *Valid Palindrome*.
@@ -52,44 +52,45 @@ flowchart LR
   - *Project Build*: Streaming document chunk generator & async retry/telemetry decorators.
   - *Interview Prep*: Generator RAM efficiency, GIL & asyncio, closures, *Contains Duplicate*.
   - *Skill*: `.agents/skills/python-cpython-internals/SKILL.md`
-- [ ] **Module 4: Unit Testing & Tooling with Pytest**
-  - *Topics*: AAA pattern, fixtures & scopes, `@pytest.mark.parametrize`, `pytest.raises`, `unittest.mock` (`AsyncMock`, `patch`), `ruff` & `mypy`.
-  - *Project Build*: Automated unit test suite (>= 85% coverage) with mocked AI/DB boundaries.
-  - *Interview Prep*: Fixtures vs `setUp`, mocking async APIs, *Best Time to Buy and Sell Stock*, *Valid Anagram*.
-
 ### Track 2: Enterprise FastAPI Backend & Persistence
-- [ ] **Module 5: FastAPI, Pydantic v2 & Streaming APIs**
+- [ ] **Module 4: FastAPI, Pydantic v2 & Streaming APIs**
   - *Topics*: ASGI vs WSGI, routes, path/query params, Pydantic v2 models & validators, OpenAPI, `StreamingResponse` (SSE).
   - *Project Build*: Inventory & Copilot REST + SSE endpoints with Pydantic v2 schemas.
   - *Interview Prep*: ASGI vs WSGI, Pydantic v1 vs v2, automatic validation lifecycle.
   - *Skill*: `.agents/skills/python-fastapi-enterprise/SKILL.md`
-- [ ] **Module 6: Dependency Injection, Middleware & Clean Architecture**
+- [ ] **Module 5: Dependency Injection, Middleware & Clean Architecture**
   - *Topics*: `Depends()`, yield dependencies, timing/correlation-ID/CORS middleware, `@app.exception_handler`, Router -> Service -> Repository -> Provider layers.
   - *Project Build*: Clean layered architecture refactor with centralized error handling.
   - *Interview Prep*: `Depends()` lifecycle, middleware vs dependencies, Repository pattern.
-- [ ] **Module 7: Async SQLAlchemy 2.0, Alembic & JWT Security**
+- [ ] **Module 6: Async SQLAlchemy 2.0, Alembic & JWT Security**
   - *Topics*: `DeclarativeBase`, `AsyncSession`, `select()`, eager loading (`selectinload`/`joinedload`), Alembic migrations, OAuth2/JWT + RBAC + Docker.
   - *Project Build*: Async DB for inventory, documents, chat sessions, eval runs; JWT auth; multi-stage Dockerfile.
   - *Interview Prep*: N+1 query prevention, `AsyncSession` concurrency, JWT & RBAC.
 
 ### Track 3: GenAI Engineering (OpenAI, LLMs, RAG, Agents & Evals)
-- [ ] **Module 8: LLMs, Models & OpenAI SDK Foundations**
+- [ ] **Module 7: LLMs, Models & OpenAI SDK Foundations**
   - *Topics*: Tokens, context windows, `temperature`/`top_p`, model tradeoffs (`gpt-4o`, `gpt-4o-mini`, reasoning, embeddings), `AsyncOpenAI`, Structured Outputs (Pydantic), token streaming.
   - *Project Build*: Async OpenAI service, structured query intent classifier, streaming `/copilot/chat` endpoint.
   - *Interview Prep*: Temperature vs top-p, structured outputs, rate-limit retries.
   - *Skill*: `.agents/skills/python-genai-engineering/SKILL.md`
-- [ ] **Module 9: RAG (Retrieval-Augmented Generation)**
+- [ ] **Module 8: RAG (Retrieval-Augmented Generation)**
   - *Topics*: Chunking strategies, embeddings, cosine similarity, vector stores, hybrid search (BM25 + vector for exact SKUs), reranking, grounded prompting & citations.
   - *Project Build*: Document ingestion & hybrid RAG Q&A pipeline with citations over warehouse SOPs & product specs.
   - *Interview Prep*: RAG vs fine-tuning, chunking tradeoffs, hybrid search for SKUs, hallucination control.
-- [ ] **Module 10: Agentic AI & Tool Calling**
+- [ ] **Module 9: Agentic AI & Tool Calling**
   - *Topics*: Workflows vs Agents, OpenAI Tool Calling schemas, ReAct loop, multi-step orchestration, memory/state, `max_iterations` caps, RBAC & guardrails.
   - *Project Build*: Autonomous Copilot Agent combining live SQLAlchemy inventory tools + RAG search safely.
   - *Interview Prep*: Tool calling loop, preventing infinite loops, securing mutating tools.
-- [ ] **Module 11: GenAI Evaluation & LLM-as-a-Judge**
-  - *Topics*: Golden datasets, deterministic checks (schema, Recall@K, tool accuracy), RAG Triad (Context Relevance, Groundedness, Answer Relevance), LLM-as-a-Judge rubrics & biases, `pytest` eval suite.
-  - *Project Build*: Automated `/evals/run` pipeline + `pytest` LLM-as-a-Judge regression suite persisted in DB.
+- [ ] **Module 10: GenAI Evaluation & LLM-as-a-Judge**
+  - *Topics*: Golden datasets, deterministic checks (schema, Recall@K, tool accuracy), RAG Triad (Context Relevance, Groundedness, Answer Relevance), LLM-as-a-Judge rubrics & biases.
+  - *Project Build*: Automated `/evals/run` pipeline scoring RAG & Agent responses via LLM-as-a-Judge and persisting eval metrics to DB.
   - *Interview Prep*: Evaluating RAG/Agents end-to-end, RAG Triad, Judge biases & mitigations.
+
+### Track 4: Final Testing, Pytest & Code Quality
+- [ ] **Module 11: Unit Testing, Pytest & Code Quality** *(Deferred to Last)*
+  - *Topics*: AAA pattern, fixtures & scopes, `@pytest.mark.parametrize`, `pytest.raises`, `unittest.mock` (`AsyncMock`, `patch`), FastAPI `TestClient` / `httpx.AsyncClient`, `pytest` eval suite, `ruff` & `mypy`.
+  - *Project Build*: Automated test suite (>= 85% coverage) across Domain/Parser, FastAPI/SQLAlchemy APIs, and `tests/evals/` with mocked AI/DB boundaries.
+  - *Interview Prep*: Fixtures vs `setUp`, mocking async APIs, *Best Time to Buy and Sell Stock*, *Valid Anagram*.
 
 ---
 

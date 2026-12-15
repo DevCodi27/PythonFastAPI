@@ -101,12 +101,15 @@ def categorize_stock(level: int) -> str:
   - **Keyword arguments**: Matched by parameter name (`create_order(sku="A1", qty=5)`), improving readability.
   - **Default parameters**: `def reserve(sku: str, qty: int = 1) -> None:` (must come after non-default parameters).
   - **Variadic arguments**:
-    - `*args`: Collects extra positional arguments as a `tuple`.
-    - `**kwargs`: Collects extra keyword arguments as a `dict`.
-  - **Positional-only (`/`) & Keyword-only (`*`) markers**: `def update_stock(sku: str, /, *, qty: int) -> None:`.
+    - `*args`: Packs extra positional arguments into a `tuple` in `def`; `*iterable` unpacks positional arguments at call sites.
+    - `**kwargs`: Packs extra keyword arguments into a `dict` in `def`; `**mapping` unpacks keyword arguments at call sites.
+  - **Positional-only (`/`) & Keyword-only (`*`) markers**:
+    - `def update_stock(sku: str, /, qty: int = 1, *, strict: bool = True) -> None:`
+    - Full parameter order: `(pos_only, /, pos_or_kw, *args, kw_only, **kwargs)` (cannot combine bare `*` with `*args`).
 - **Scope Rules (LEGB)**:
   - Python resolves names in **L (Local) -> E (Enclosing) -> G (Global) -> B (Built-in)** order.
-  - Avoid mutating module globals (`global`); pass dependencies explicitly and never shadow built-ins (`list`, `dict`, `id`, `sum`).
+  - Use `nonlocal` inside closures to rebind an enclosing variable (otherwise `count += 1` raises `UnboundLocalError` because assignment marks `count` local at compile time).
+  - Avoid mutating module globals (`global`); pass dependencies explicitly and never shadow built-ins (`list`, `dict`, `id`, `str`, `sum`).
 
 ### 5. Basic OOPs
 - **Classes & Objects**: A `class` is a blueprint; an instance is a concrete object created from it.
@@ -204,7 +207,21 @@ class InsufficientStockException(InventoryBaseException):
 ---
 
 ## 4. Trainee Doubts & Clarifications (Dynamically Updated)
-- *(To be populated dynamically as trainee doubts are resolved by `python-clarifier`.)*
+
+### Enterprise Signatures (`/` and `*`), `*args`/`**kwargs`, LEGB & Mutable Defaults
+1. **Why use positional-only (`/`) and keyword-only (`*`) markers?**
+   - `/` (positional-only) prevents callers from coupling to internal parameter names (allowing safe renames later) and prevents `**kwargs` key collisions (e.g., `def record_event(event_name: str, /, **metadata)` lets a caller pass `event_name="..."` inside `metadata` without `TypeError: got multiple values`).
+   - `*` (keyword-only) eliminates "boolean blindness" at call sites by forcing callers to name flags (`strict=False` instead of bare `False`). Keyword-only parameters can also be required (no default).
+   - **Strict parameter order**: `(pos_only, /, pos_or_kw, *args, kw_only, **kwargs)` — `*args` and bare `*` are mutually exclusive because `*args` already transitions to keyword-only parameters.
+2. **How do `*args` and `**kwargs` differ between `def` and call sites?**
+   - In `def`: `*args` **packs** extra positional arguments into a `tuple`, and `**kwargs` **packs** extra keyword arguments into a `dict`.
+   - At a call site (`fn(*items, **mapping)`): `*` **unpacks** an iterable into positional arguments, and `**` **unpacks** a mapping into keyword arguments (commonly used together in decorators/wrappers to forward `fn(*args, **kwargs)`).
+3. **Why does incrementing an enclosing variable inside a nested function raise `UnboundLocalError`?**
+   - Python determines variable scopes at **compile time**, not line by line. Any assignment (`=`, `+=`, `for x in ...`) inside a function marks that name as **Local** across the entire function body. Writing `count += 1` without `nonlocal count` reads local `count` before assignment, raising `UnboundLocalError`.
+   - Use `nonlocal` for isolated closure state; avoid `global` in enterprise code because module globals leak shared state across requests and unit tests. Also avoid shadowing built-ins (`list`, `dict`, `id`, `str`) since Local/Global scopes are searched before Built-in (`L -> E -> G -> B`).
+4. **Why do mutable default arguments leak state across calls, and why `is None` instead of `or []`?**
+   - `def` is executed once at module load time; default expressions (`tags=[]`) are evaluated **once** and stored in `fn.__defaults__` (or `fn.__kwdefaults__` for keyword-only defaults). Every call omitting `tags` shares and mutates that exact same list object.
+   - Always use `tags: list[str] | None = None` and check `if tags is not None:` (not `if tags:` or `tags or []`), because an empty list `[]` passed by a caller is falsy and would be silently replaced instead of respected. Use `list(tags)` when you need a defensive copy.
 
 ---
 
